@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guggis Geburtstags-Ralley</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: linear-gradient(145deg, #2a2a40, #1a1a2e);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 100%;
+            border: 3px solid #ffd700;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffd700;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .intro-text {
+            text-align: center;
+            color: #ffffff;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .lootbox {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            gap: 20px;
+        }
+
+        .wheel {
+            background: linear-gradient(180deg, #3a3a52, #2a2a40);
+            border: 3px solid #ffd700;
+            border-radius: 15px;
+            padding: 20px 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.5);
+            flex: 1;
+            min-width: 0;
+        }
+
+        .wheel-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .symbol {
+            font-size: 3em;
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(145deg, #4a4a62, #3a3a52);
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: linear-gradient(145deg, #ffd700, #ffed4e);
+            border: 2px solid #ff6b6b;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.4em;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            color: #2a2a40;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(255, 107, 107, 0.5);
+            border-color: #ff5252;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .check-button {
+            display: block;
+            margin: 0 auto;
+            padding: 15px 50px;
+            font-size: 1.3em;
+            background: linear-gradient(145deg, #ff6b6b, #ee5a6f);
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .check-button:hover {
+            background: linear-gradient(145deg, #ff5252, #e91e63);
+        }
+
+        .message {
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .success {
+            background: linear-gradient(145deg, #51cf66, #37b24d);
+            color: white;
+            border: 3px solid #2b8a3e;
+            animation: pulse 1s ease-in-out;
+        }
+
+        .error {
+            background: linear-gradient(145deg, #ff6b6b, #fa5252);
+            color: white;
+            border: 3px solid #c92a2a;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 600px) {
+            .lootbox {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .symbol {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 Guggis Geburtstags-Ralley 🎉</h1>
+        <p class="intro-text">Alle drei Symbole gefunden? Dann prüfe hier ob es die richtigen sind!</p>
+        
+        <div class="lootbox">
+            <div class="wheel">
+                <div class="wheel-content">
+                    <div class="symbol" id="symbol1">🥂</div>
+                    <div class="controls">
+                        <button onclick="rotateWheel(1, 1)">▲</button>
+                        <button onclick="rotateWheel(1, -1)">▼</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wheel">
+                <div class="wheel-content">
+                    <div class="symbol" id="symbol2">✋</div>
+                    <div class="controls">
+                        <button onclick="rotateWheel(2, 1)">▲</button>
+                        <button onclick="rotateWheel(2, -1)">▼</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wheel">
+                <div class="wheel-content">
+                    <div class="symbol" id="symbol3">⭐</div>
+                    <div class="controls">
+                        <button onclick="rotateWheel(3, 1)">▲</button>
+                        <button onclick="rotateWheel(3, -1)">▼</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="check-button" onclick="checkSolution()">Lösung prüfen</button>
+
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+        const wheels = {
+            1: ['🥂', '⛰️', '❤️'],
+            2: ['✋', '💧', '💎'],
+            3: ['⭐', '🖌️', '🖼️']
+        };
+
+        const positions = {
+            1: 0,
+            2: 0,
+            3: 0
+        };
+
+        const correctSolution = {
+            1: '❤️',
+            2: '💧',
+            3: '⭐'
+        };
+
+        function rotateWheel(wheelNum, direction) {
+            const wheelSymbols = wheels[wheelNum];
+            positions[wheelNum] = (positions[wheelNum] + direction + wheelSymbols.length) % wheelSymbols.length;
+            
+            const symbolElement = document.getElementById(`symbol${wheelNum}`);
+            symbolElement.style.transform = 'scale(0.8)';
+            
+            setTimeout(() => {
+                symbolElement.textContent = wheelSymbols[positions[wheelNum]];
+                symbolElement.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        function checkSolution() {
+            const current1 = wheels[1][positions[1]];
+            const current2 = wheels[2][positions[2]];
+            const current3 = wheels[3][positions[3]];
+
+            const messageElement = document.getElementById('message');
+            messageElement.style.display = 'block';
+
+            if (current1 === correctSolution[1] && 
+                current2 === correctSolution[2] && 
+                current3 === correctSolution[3]) {
+                messageElement.className = 'message success';
+                messageElement.innerHTML = '🎊 Gratulation - du hast es geschafft!<br>Schau doch mal unter deinem Kopfpolster nach. 🎁';
+            } else {
+                messageElement.className = 'message error';
+                messageElement.innerHTML = '😅 Oje - das war noch nicht ganz richtig.<br>Probier\'s gleich nochmal!';
+            }
+        }
+    </script>
+</body>
+</html>
